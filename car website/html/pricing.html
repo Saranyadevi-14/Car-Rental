@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <style>
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1000;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.logo img {
+  width: 35px;
+  height: 35px;
+}
+.logo span {
+  font-size: 20px;
+  font-weight: 600;
+  color: #000;
+}
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  position: relative;
+}
+.nav-links li {
+  position: relative;
+}
+.nav-links li a {
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+  transition: color 0.3s ease;
+}
+.nav-links li a:hover {
+  color: #007bff;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 35px;
+  left: 0;
+  width: 250px;
+  padding-top: 10px;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.dropdown-content.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+.cars-card {
+  display: block;
+  width: 200px;
+  height: 50px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  color: black;
+  font-weight: bold;
+  font-size: 35px;
+  text-align: center;
+  line-height: 70px;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cars-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 18px;
+  color: #000;
+  cursor: pointer;
+}
+.nav-icons i:hover {
+  color: #007bff;
+  transition: 0.3s;
+}
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;   
+    align-items: center;
+    padding: 15px 20px;
+  }
+
+  .nav-links {
+    flex-direction: column;   
+    gap: 15px;
+    margin-top: 15px;
+  }
+
+  .nav-links li a {
+    font-size: 14px;   
+  }
+
+  .nav-icons {
+    margin-top: 15px;  
+    gap: 15px;
+    font-size: 16px;   
+  }
+
+  .logo span {
+    font-size: 18px;  
+  }
+
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .navbar {
+    padding: 12px 25px;
+  }
+
+  .nav-links {
+    gap: 20px;   
+  }
+
+  .nav-links li a {
+    font-size: 15px;  
+  }
+
+  .logo span {
+    font-size: 18px;   
+  }
+
+  .nav-icons {
+    gap: 15px; 
+    font-size: 17px;   
+  }
+}
+@media screen and (max-width: 1024px) {
+  .dropdown-content {
+    top: 55px;  
+    width: 220px;
+  }
+
+  .cars-card {
+    width: 180px;
+    height: 45px;
+    font-size: 18px;
+    line-height: 45px;
+  }
+
+  .nav-icons {
+    gap: 15px;
+    font-size: 16px;
+  }
+}
+@media screen and (max-width: 768px) {
+  .dropdown-content {
+    position: static;
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    display: none;
+    flex-direction: column;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    margin-right: 20px;
+  }
+
+  .dropdown-content.show {
+    display: flex;
+  }
+
+  .cars-card {
+    width: 100%;
+    height: 55px;
+    font-size: 16px;
+    line-height: 55px;
+    margin-bottom: 12px;
+  }
+
+  .nav-icons {
+    gap: 12px;
+    font-size: 18px;
+  }
+}
+@media screen and (max-width: 480px) {
+  .dropdown-content {
+    margin-top: 18px; 
+    width: 100%;
+    padding: 8px;
+  }
+
+  .cars-card {
+    height: 50px;
+    font-size: 15px;
+    line-height: 50px;
+  }
+
+  .nav-icons {
+    gap: 10px;
+    font-size: 16px;
+  }
+}
+.top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      margin-top: 20px;
+      margin-left: 20px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid #999;
+      border-radius: 8px;
+      background: #f0f2ff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 22px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1500px;
+      margin: auto;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: rgba(185, 181, 181, 0.1);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 4px 8px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+      border: 1px solid rgb(169, 166, 166);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 90%;
+      height: 180px;
+      object-fit: cover;
+      padding: 20px 20px;
+      border-radius: 15px;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .price {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .price span {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .details {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #666;
+      margin-top: 10px;
+    }
+
+    .details div {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .details i {
+      color: gray;
+      font-size: 14px;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .rating span {
+      color: #fbbf24;
+      font-size: 18px;
+      margin-right: 5px;
+    }
+
+    .rent-btn {
+      background: #06b6d4;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      float: right;
+      margin-top: -25px;
+    }
+@media screen and (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr; 
+    max-width: 95%;
+  }
+
+  .card img {
+    width: 100%;
+    height: 160px;
+    padding: 10px;
+  }
+
+  .card-content h3 {
+    font-size: 16px;
+  }
+
+  .price {
+    font-size: 18px;
+  }
+
+  .details {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .rent-btn {
+    float: none;
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+@media screen and (min-width: 601px) and (max-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr); /* Two columns */
+    max-width: 95%;
+  }
+
+  .card img {
+    width: 95%;
+    height: 170px;
+    padding: 15px;
+  }
+
+  .card-content h3 {
+    font-size: 17px;
+  }
+
+  .price {
+    font-size: 20px;
+  }
+}
+@media screen and (min-width: 993px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr); /* Default */
+    max-width: 1500px;
+  }
+}
+    
+    .pagination {
+      display: flex;
+      align-items: center;
+      background: #f1f3ff;
+      padding: 8px 16px;
+      border-radius: 999px; 
+      gap: 12px;
+    }
+
+    .pagination span {
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .pagination .active {
+      background: #7dd3fc;
+      color: black;
+      padding: 6px 12px;
+      border-radius: 50%;
+    }
+
+    .pagination .last {
+      background: #7dd3fc;
+      padding: 6px 12px;
+      border-radius: 50%;
+    }
+    .page-style {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100px;
+    }
+    .footer {
+  background-color: #f3f3ff;
+  padding: 40px 20px 20px;
+  font-family: Arial, sans-serif;
+  color: #222;
+  border-top: 2px solid #ccc;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1500px;
+  margin: auto;
+  gap: 30px;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-column h3 {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #999;
+  display: inline-block;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+  color: #222;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+  color: #0073e6;
+}
+
+/* Contact Links */
+.footer-column p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #222;
+}
+
+.footer-column a {
+  color: #222;
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  color: #0073e6;
+}
+
+/* App Download Images */
+.footer-column img {
+  width: 150px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 8px;
+}
+
+.social-icons img {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons img:hover {
+  transform: scale(1.2);
+}
+
+/* Bottom Footer */
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 12px;
+  border-top: 2px solid #999;
+}
+
+.footer-bottom p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .footer-column img {
+    width: 130px;
+  }
+
+  .social-icons img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 30px 15px;
+  }
+
+  .footer-column h3 {
+    font-size: 14px;
+  }
+
+  .footer-column img {
+    width: 120px;
+  }
+
+  .social-icons img {
+    width: 24px;
+    height: 24px;
+  }
+}
+  </style>
+</head>
+<body>
+          <nav class="navbar">
+    <!-- Logo Section -->
+    <div class="logo">
+      <img src="images/dropdown/logo.jpg" alt="FlexiCar Logo">
+      <span>FlexiCar</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#" id="carsBtn">Cars</a>
+        <div class="dropdown-content" id="carsDropdown">
+          <a href="pickup.html" class="cars-card" style="background-image: url('images/dropdown/drop1.png');">Pickup Cars</a>
+          <a href="van.html" class="cars-card" style="background-image: url('images/dropdown/drop2.png');">Van Cars</a>
+          <a href="saloon.html" class="cars-card" style="background-image: url('images/dropdown/drop3.png');">Saloon Cars</a>
+          <a href="off-road.html" class="cars-card" style="background-image: url('images/dropdown/drop4.png');">Off Road Cars</a>
+          <a href="sports.html" class="cars-card" style="background-image: url('images/dropdown/drop5.png');">Sports Cars</a>
+        </div>
+      </li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <i class="fas fa-search"></i>
+      <a href="cart.html" style="text-decoration: none; color: black;"><i class="fas fa-shopping-basket"></i></a>
+      <i class="fas fa-user"></i>
+    </div>
+  </nav>
+   <div class="top-bar">
+    <h2>Home › Price Drop</h2>
+    <a href="filter.html" style="text-decoration: none;"><button class="filter-btn">Filter <i class="fas fa-filter"></i></button></a>
+  </div>
+
+  <div class="grid" id="carGrid"></div>
+
+  <div class="page-style">
+ <div class="pagination">
+    <span class="active">1</span>
+    <span>2</span>
+    <span>3</span>
+    <span>4</span>
+    <span>..</span>
+    <span class="last">20</span>
+  </div>
+  </div>
+
+  <footer class="footer">
+  <div class="footer-container">
+    <!-- Know Section -->
+    <div class="footer-column">
+      <h3>KNOW</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">About Strada Luxe</a></li>
+        <li><a href="#">Bulk Order & Booking Events</a></li>
+      </ul>
+    </div>
+
+    <!-- Terms Section -->
+    <div class="footer-column">
+      <h3>TERMS & CONDITIONS</h3>
+      <ul>
+        <li><a href="#">FAQ’s</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Delivery & Return Policies</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="footer-column">
+      <h3>CONTACT US</h3>
+      <p>For Sale: <a href="mailto:Stradaluxe@co.in">Stradaluxe@co.in</a></p>
+      <p>Call: <a href="tel:+911234567890">+91 1234567890</a></p>
+      <p>For Complaints: 1800 2421 2421</p>
+      <p>Chat Time: Our Team is Available <br> From Monday to Saturday <br> 9.00AM to 8.00PM</p>
+      <p>For Complaints: <a href="#">Stradaluxecc.com</a></p>
+    </div>
+
+    <!-- Download App Section -->
+    <div class="footer-column">
+      <h3>DOWNLOAD APP</h3>
+      <a href="#"><img src="images/footer1.jpg" alt="App Store"></a>
+      <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></a>
+    </div>
+
+    <!-- Follow Us Section -->
+    <div class="footer-column">
+      <h3>FOLLOW US</h3>
+      <div class="social-icons">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733614.png" alt="Instagram"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Footer -->
+  <div class="footer-bottom">
+    <p>Copyright © 2025 All Rights Reserved.</p>
+  </div>
+</footer>
+
+  <script>
+    const cars = [
+      {name: "BMW M4 2025", price: "1,200", rating: 4.7, img: "images/pricing/price1.png", details:["4000 km","Manual","7","Electric"]},
+      {name: "Porsche 911 2025", price: "1,300", rating: 4.9, img: "images/pricing/price2.png", details:["6000 km","Auto","4","Electric"]},
+      {name: "Mercedes-Benz 2025", price: "1,100", rating: 5.0, img: "images/pricing/price3.png", details:["5000 km","Auto","4","Electric"]},
+      {name: "Audi Q3 Sportback 2025", price: "1,600", rating: 4.7, img: "images/pricing/price4.png", details:["4000 km","Manual","7","Electric"]},
+      {name: "Mercedes GLE 2025", price: "2,400", rating: 4.9, img: "images/pricing/price5.png", details:["6000 km","Auto","4","Electric"]},
+      {name: "Ferrari 296 GTB 2025", price: "1,300", rating: 5.0, img: "images/pricing/price6.png", details:["5000 km","Auto","4","Electric"]},
+      {name: "Suzuki EECO 2023", price: "1,500", rating: 4.7, img: "images/pricing/price7.png", details:["3000 km","Manual","4","Diesel"]},
+      {name: "Tata mini Platinum 2024", price: "2,200", rating: 4.9, img: "images/pricing/price8.png", details:["6,000 km","Auto","4","Electric"]},
+      {name: "Toyota Hiace 2025", price: "1,400", rating: 5.0, img: "images/pricing/price9.png", details:["5,000 km","Auto","4","Electric"]},
+      {name: "Nissan Navara 2025", price: "1,400", rating: 5.0, img: "images/pricing/price10.png", details:["5,000 km","Auto","4","Electric"]},
+      {name: "GMC Sierra 2025", price: "3,100", rating: 4.7, img: "images/pricing/price11.png", details:["4000 km","Manual","7","Petrol"]},
+      {name: "Isuzu D-Max 2025", price: "2,500", rating: 5.0, img: "images/pricing/price12.png", details:["5000 km","Auto","4","Electric"]},
+    ];
+
+    const grid = document.getElementById("carGrid");
+
+    cars.forEach(car => {
+      grid.innerHTML += `
+        <div class="card">
+          <a href="filter.html" style="text-decoration: none;">
+          <img src="${car.img}" alt="${car.name}"></a>
+          <div class="card-content">
+            <h3>${car.name}</h3>
+            <p class="price">${car.price}<span>/day</span></p>
+            <div class="details">
+              <div><i class="fa-solid fa-road"></i> ${car.details[0]}</div>
+              <div><i class="fa-solid fa-gear"></i> ${car.details[1]}</div>
+              <div><i class="fa-solid fa-user-group"></i> ${car.details[2]}</div>
+              <div><i class="fa-solid fa-gas-pump"></i> ${car.details[3]}</div>
+            </div>
+            <div class="rating">
+              <span>★</span> ${car.rating}
+            </div>
+            <button class="rent-btn">Rent Now</button>
+          </div>
+        </div>
+      `;
+    });
+    
+
+    const carsBtn = document.getElementById("carsBtn");
+const carsDropdown = document.getElementById("carsDropdown");
+
+carsBtn.addEventListener("click",function(e) {
+    e.preventDefault();
+    carsDropdown.classList.toggle("show");
+});
+document.addEventListener("click",function (e) {
+    if (!carsBtn.contains(e.target) && !carsDropdown.contains(e.target)) {
+        carsDropdown.classList.remove("show");
+    }
+})
+  </script>
+
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <nav class="navbar">
+    <!-- Logo Section -->
+    <div class="logo">
+      <img src="images/dropdown/logo.jpg" alt="FlexiCar Logo">
+      <span>FlexiCar</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#" id="carsBtn">Cars</a>
+        <div class="dropdown-content" id="carsDropdown">
+          <a href="pickup.html" class="cars-card" style="background-image: url('images/dropdown/drop1.png');">Pickup Cars</a>
+          <a href="van.html" class="cars-card" style="background-image: url('images/dropdown/drop2.png');">Van Cars</a>
+          <a href="saloon.html" class="cars-card" style="background-image: url('images/dropdown/drop3.png');">Saloon Cars</a>
+          <a href="off-road.html" class="cars-card" style="background-image: url('images/dropdown/drop4.png');">Off Road Cars</a>
+          <a href="sports.html" class="cars-card" style="background-image: url('images/dropdown/drop5.png');">Sports Cars</a>
+        </div>
+      </li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <i class="fas fa-search"></i>
+      <a href="cart.html" style="text-decoration: none;"><i class="fas fa-shopping-basket"></i></a>
+      <i class="fas fa-user"></i>
+    </div>
+  </nav>
+
+  <div class="car-container">
+    <!-- Car Brand Title -->
+    <h1 id="car-brand">MAHINDRA</h1>
+
+    <!-- Car Image + Circles -->
+    <div class="car-image-wrapper">
+      <img id="car-image" src="images/about/about1.png" alt="Car" />
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+    </div>
+
+    <!-- Navigation Texts -->
+    <div class="nav-texts">
+      <span id="prev-btn">← Previous</span>
+      <span id="next-btn">Next →</span>
+    </div>
+  
+    <!-- Car Info Cards -->
+    <div class="car-info">
+      <div class="card">
+        <h3>⚙ Transmission</h3>
+        <p><strong>Gear Box:</strong> <span id="gearbox">Manual</span></p>
+        <p id="transmission-text">
+          Manual Transmission gives you full control over gear shifts,
+          ideal for performance driving.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>⛽ Energy Mode</h3>
+        <p><strong>Power:</strong> <span id="power">Petrol</span></p>
+        <p id="engine-text">
+          Petrol engines deliver smooth, quiet performance with quick acceleration.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>🪑 Seating Capacity</h3>
+        <p><strong>Comfort:</strong> <span id="seating">5 Adults</span></p>
+        <p id="seating-text">
+          Comfortably seats up to 5 passengers, perfect for families or small groups.
+        </p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="hero-bottom">
+<div class="search-bar-container">
+    <div class="search-bar">
+      <!-- Departure -->
+      <div class="search-item">
+        <label>Departure</label>
+        <div class="search-input">
+          <span class="icon">📍</span>
+          <input type="text" placeholder="Coimbatore, Tirupur" />
+          <span class="dropdown-icon">⌄</span>
+        </div>
+      </div>
+
+      <!-- Return Location -->
+      <div class="search-item">
+        <label>Return Location</label>
+        <div class="search-input">
+          <span class="icon">📍</span>
+          <input type="text" placeholder="Coimbatore, Tirupur" />
+          <span class="dropdown-icon">⌄</span>
+        </div>
+      </div>
+
+      <!-- Pickup Date Time -->
+      <div class="search-item">
+        <label>Pickup Date Time</label>
+        <div class="search-input">
+          <span class="icon">📅</span>
+          <input type="date" />
+          <input type="time" />
+          <span class="dropdown-icon">⌄</span>
+        </div>
+      </div>
+
+      <!-- Return Date Time -->
+      <div class="search-item">
+        <label>Return Date Time</label>
+        <div class="search-input">
+          <span class="icon">📅</span>
+          <input type="date" />
+          <input type="time" />
+          <span class="dropdown-icon">⌄</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Button -->
+    <div class="search-btn-container">
+      <a href="saloon.html"><button class="search-btn">Search</button>
+    </div>
+  </div>
+  </div></a>
+
+ <section class="carbrands-section">
+    <div class="carbrands-container">
+      <!-- Heading -->
+      <div class="carbrands-header">
+        <h2>Explore Trusted Car Brands</h2>
+        <p>Rides you know, Brands you trust.</p>
+      </div>
+
+      <!-- Cards Wrapper -->
+      <div class="carbrands-card-wrapper">
+        
+        <!-- Card 1 -->
+        <div class="carbrands-card">
+          <div class="carbrands-img-box">
+          <a href="saloon.html"><img src="images/about/part3-1.png" alt="Audi Car">
+          </div>
+          <div class="carbrands-logo">
+            <img src="images/about/img-logo1.jpg" alt="Audi Logo">
+          </div>
+        </div></a>
+
+        <!-- Card 2 -->
+        <div class="carbrands-card">
+          <div class="carbrands-img-box">
+            <a href="pickup.html"><img src="images/about/part3-2.png" alt="Jeep Car">
+          </div>
+          <div class="carbrands-logo">
+            <img src="images/about/img-logo2.jpg" alt="Jeep Logo">
+          </div>
+        </div></a>
+
+        <!-- Card 3 -->
+        <div class="carbrands-card">
+          <div class="carbrands-img-box">
+           <a href="off-road.html"><img src="images/about/part3-3.png" alt="Mercedes Car">
+          </div>
+          <div class="carbrands-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Logo.svg" alt="Mercedes Logo">
+          </div>
+        </div></a>
+
+        <!-- Card 4 -->
+        <div class="carbrands-card">
+          <div class="carbrands-img-box">
+           <a href="van.html"><img src="images/about/part3-4.png" alt="Hyundai Car">
+          </div>
+          <div class="carbrands-logo">
+            <img src="images/about/img-logo4.jpg" alt="Hyundai Logo">
+          </div>
+        </div></a>
+
+        <!-- Card 5 -->
+        <div class="carbrands-card">
+          <div class="carbrands-img-box">
+            <a href="sports.html"><img src="images/about/part3-5.png" alt="Land Rover Car">
+          </div>
+          <div class="carbrands-logo">
+            <img src="images/about/img-logo-5.jpg" alt="Land Rover Logo">
+          </div>
+        </div>
+      </div>
+    </div></a>
+  </section>
+
+   <section class="carcategory-section">
+    <div class="carcategory-container">
+
+      <!-- Heading -->
+      <div class="carcategory-header">
+        <h2>Drive the Way You Want</h2>
+        <p>Your ride, your style.</p>
+      </div>
+
+      <!-- Categories Wrapper -->
+      <div class="carcategory-card-wrapper">
+
+        <!-- Card 1 -->
+        <div class="carcategory-card">
+          <div class="carcategory-img-box">
+          <a href="saloon.html"><img src="images/about/part4-1.png" alt="Saloon Car">
+          </div></a>
+          <div class="carcategory-title">Saloon</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="carcategory-card">
+          <div class="carcategory-img-box">
+          <a href="pickup.html"><img src="images/about/part4-2.png" alt="SUV Car">
+          </div></a>
+          <div class="carcategory-title">Suv</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="carcategory-card">
+          <div class="carcategory-img-box">
+          <a href="van.html"><img src="images/about/part4-3.png" alt="Van Car">
+          </div></a>
+          <div class="carcategory-title">Van</div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="carcategory-card">
+          <div class="carcategory-img-box">
+           <a href="off-road.html"><img src="images/about/part4-4.png" alt="Pickup Car">
+          </div></a>
+          <div class="carcategory-title">Pickup</div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="carcategory-card">
+          <div class="carcategory-img-box">
+          <a href="sports.html"><img src="images/about/part4-5.png" alt="Sports Car">
+          </div></a>
+          <div class="carcategory-title">Spots</div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="carcategory-card">
+          <div class="carcategory-img-box">
+          <a href="pickup.html"><img src="images/about/part4-6.png" alt="Off Road Car">
+          </div></a>
+          <div class="carcategory-title">Off Road</div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="carcategory-card">
+          <div class="carcategory-img-box">
+           <a href="off-road.html"><img src="images/about/part4-7.png" alt="Hatchback Car">
+          </div></a>
+          <div class="carcategory-title">Hatchback</div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="carcategory-card">
+          <div class="carcategory-img-box">
+          <a href="sports.html"><img src="images/about/part4-8.png" alt="Roster Car">
+          </div></a>
+          <div class="carcategory-title">Roster</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ <section class="popularrides-section">
+    <div class="popularrides-container">
+
+      <!-- Header -->
+      <div class="popularrides-header">
+        <h2>Most Popular Rides</h2>
+        <p>Top cars, top experiences.</p>
+      </div>
+
+      <!-- Cards Wrapper -->
+      <div class="popularrides-card-wrapper">
+
+        <!-- Card 1 -->
+        <div class="popularrides-card">
+          <div class="popularrides-img-box">
+          <a href="saloon.html" style="text-decoration: none;"><img src="images/about/part5-1.png" alt="Toyota Fortuner 2023">
+          </div>
+          <div class="popularrides-content">
+            <h3 class="popularrides-car-title">Toyota Fortuner 2023</h3>
+            <div class="popularrides-price">
+              <span class="popularrides-price-value">1,800</span><span class="popularrides-price-day">/day</span>
+            </div>
+            <div class="popularrides-specs">
+              <div class="popularrides-spec"><span>4,000</span> km</div>
+              <div class="popularrides-spec">Manual</div>
+              <div class="popularrides-spec">7 Person</div>
+              <div class="popularrides-spec">Electric</div>
+            </div>
+            <div class="popularrides-footer">
+              <div class="popularrides-rating">⭐ <span>4.7</span></div>
+              <button class="popularrides-btn">Rent Now</button>
+            </div>
+          </div>
+        </div></a>
+
+        <!-- Card 2 -->
+        <div class="popularrides-card">
+          <div class="popularrides-img-box">
+           <a href="off-road.html" style="text-decoration: none;"><img src="images/about/part5-2.png" alt="Nissan Maxima Platinum 2024">
+          </div>
+          <div class="popularrides-content">
+            <h3 class="popularrides-car-title">Nissan Maxima Platinum 2024</h3>
+            <div class="popularrides-price">
+              <span class="popularrides-price-value">2,300</span><span class="popularrides-price-day">/day</span>
+            </div>
+            <div class="popularrides-specs">
+              <div class="popularrides-spec"><span>6,000</span> km</div>
+              <div class="popularrides-spec">Auto</div>
+              <div class="popularrides-spec">4 Person</div>
+              <div class="popularrides-spec">Electric</div>
+            </div>
+            <div class="popularrides-footer">
+              <div class="popularrides-rating">⭐ <span>4.9</span></div>
+              <button class="popularrides-btn">Rent Now</button>
+            </div>
+          </div>
+        </div></a>
+
+        <!-- Card 3 -->
+        <div class="popularrides-card">
+          <div class="popularrides-img-box">
+          <a href="sports.html" style="text-decoration: none;"><img src="images/about/part5-3.png" alt="Skoda Kodiaq Platinum 2025">
+          </div>
+          <div class="popularrides-content">
+            <h3 class="popularrides-car-title">Skoda Kodiaq Platinum 2025</h3>
+            <div class="popularrides-price">
+              <span class="popularrides-price-value">1,800</span><span class="popularrides-price-day">/day</span>
+            </div>
+            <div class="popularrides-specs">
+              <div class="popularrides-spec"><span>5,000</span> km</div>
+              <div class="popularrides-spec">Auto</div>
+              <div class="popularrides-spec">4 Person</div>
+              <div class="popularrides-spec">Electric</div>
+            </div>
+            <div class="popularrides-footer">
+              <div class="popularrides-rating">⭐ <span>5.0</span></div>
+              <button class="popularrides-btn">Rent Now</button>
+            </div>
+          </div>
+        </div></a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="popcars-section">
+    <div class="popcars-container">
+
+      <!-- Header -->
+      <div class="popcars-header">
+        <h2>Popular Cars, Ready to Drive</h2>
+        <p>These cars are in demand &nbsp; don’t wait, book today!</p>
+      </div>
+
+      <!-- Content Wrapper -->
+      <div class="popcars-content">
+
+        <!-- Left Side: Text Content -->
+        <div class="popcars-text">
+          <h3 class="popcars-title">Audi Q7</h3>
+          <h4 class="popcars-subtitle">Command Attention, Drive Prestige.</h4>
+          <p class="popcars-description">
+            The Audi Q7 is where power meets elegance. With bold design, advanced technology,
+            and the confidence of quattro all-wheel drive, it offers a driving experience that’s
+            both luxurious and thrilling. Spacious, sophisticated, and unmistakably Audi —
+            this is the SUV that redefines what it means to arrive.
+          </p>
+        <a href="pricing.html"><button class="popcars-btn">Explore</button></a>
+        </div>
+
+        <!-- Right Side: Image Grid -->
+        <div class="popcars-images">
+          <div class="popcars-main-img">
+            <img src="images/about/part6-1.png" alt="Audi Q7 Front View">
+          </div>
+          <div class="popcars-side-imgs">
+            <img src="images/about/part6-2.png" alt="Audi Wheel">
+            <img src="images/about/part6-3.png" alt="Audi Interior">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="car-section">
+    <div class="car-wrapper">
+
+      <div class="car-gallery">
+        <div class="car-main-img">
+        <img src="images/about/car1-1.png" alt="Audi Q7 Front View">
+        </div>
+        <div class="car-thumbs">
+          <img src="images/about/car1-2.png" alt="Audi Wheel">
+          <img src="images/about/car1-3.png" alt="Audi Interior">
+        </div>
+      </div>
+
+      <!-- Text Content -->
+      <div class="car-info">
+        <h3 class="car-heading">BMW M2</h3>
+        <h4 class="car-subheading">Pure Power, Perfect Control.</h4>
+        <p class="car-details">
+          The new BMW M2 is a compact powerhouse built for purists. 
+          With a turbocharged inline-6 engine, rear-wheel drive, and aggressive M styling, 
+          it delivers raw performance and precise handling in every turn. 
+          From the track to the street, the M2 is engineered for those who crave 
+          the ultimate driving thrill—without compromise.
+        </p>
+      <a href="van.html"><button class="car-btn">Explore</button></a>
+      </div>
+
+    </div>
+  </div>
+
+  <section class="popcars-section">
+    <div class="popcars-container">
+ <div class="popcars-content">
+
+        <!-- Left Side: Text Content -->
+        <div class="popcars-text">
+          <h3 class="popcars-title">MINI Cooper</h3>
+          <h4 class="popcars-subtitle">Iconic Style, Electrifying Spirit.</h4>
+          <p class="popcars-description">
+            The 2025 MINI Cooper blends classic charm with cutting-edge innovation. With its unmistakable design, agile handling, and advanced digital cockpit, it's more than a car- it's an attitude. Wheather you're zipping through city streets or hitting the open read, the new MIINI delivers big fun in a compact package.
+          </p>
+        <a href="off-road.html"><button class="popcars-btn">Explore</button></a>
+        </div>
+
+        <!-- Right Side: Image Grid -->
+        <div class="popcars-images">
+          <div class="popcars-main-img">
+            <img src="images/about/car2-1.png" alt="Audi Q7 Front View">
+          </div>
+          <div class="popcars-side-imgs">
+            <img src="images/about/car2-2.png" alt="Audi Wheel">
+            <img src="images/about/car2-3.png" alt="Audi Interior">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="logo-row">
+    <img src="images/dropdown/logo1.jpg" alt="Audi">
+    <img src="images/dropdown/logo2.jpg" alt="Jeep">
+    <img src="images/dropdown/logo3.jpg" alt="Opel">
+    <img src="images/dropdown/logo4.jpg" alt="Dacia">
+    <img src="images/dropdown/logo5.jpg" alt="Renault">
+    <img src="images/dropdown/logo6.jpg" alt="Citroen">
+    <img src="images/dropdown/logo7.jpg" alt="Mercedes">
+    <img src="images/dropdown/logo8.jpg" alt="Hyundai">
+    <img src="images/dropdown/logo9.jpg" alt="Land Rover">
+  </div>
+
+  <div class="testimonial-title">
+  <h2>What Our Customers Say</h2>
+    <h4>Trusted by Drivers Everywhere.</h4>
+</div>
+  <div class="testimonial-container">
+    
+    <!-- Card 1 -->
+    <div class="testimonial-card" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-text">
+            <p>I rented a BMW for a weekend road trip, and the whole process was seamless. The car was in perfect condition!</p>
+            <div class="card-name">Ravena</div>
+            <div class="card-rating">★★★★☆</div>
+          </div>
+          <div class="card-img">
+            <img src="images/about/test1.jpg" alt="Customer 1">
+          </div>
+        </div>
+        <div class="card-back">
+          <img src="images/about/test1.jpg" alt="Customer 1">
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="testimonial-card" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-text">
+            <p>The MINI Cooper I rented was the perfect city car—fun to drive and easy to park. Great experience overall!</p>
+            <div class="card-name">Agalya</div>
+            <div class="card-rating">★★★★★</div>
+          </div>
+          <div class="card-img">
+            <img src="images/about/test2.jpg" alt="Customer 2">
+          </div>
+        </div>
+        <div class="card-back">
+          <img src="images/about/test2.jpg" alt="Customer 2">
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="testimonial-card" onclick="flipCard(this)">
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="card-text">
+            <p>Adorable wholesale toy shop with high-quality, independently made toys. Very friendly staff as well. Loved it!</p>
+            <div class="card-name">Muthu Ravi</div>
+            <div class="card-rating">★★★★☆</div>
+          </div>
+          <div class="card-img">
+            <img src="images/about/test3.jpg" alt="Customer 3">
+          </div>
+        </div>
+        <div class="card-back">
+          <img src="images/about/test3.jpg" alt="Customer 3">
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <main class="faq-wrap">
+    <a href="contact.html" style="text-decoration: none; color: black;">
+    <h2 class="faq-title" style="color: black;">Frequently Asked Questions</h2>
+    <p class="faq-subtitle">Everything You Need to Know Before You Hit the Road</p>
+
+    <section class="faq-list" id="faqList" aria-label="FAQ Accordion">
+      <details class="faq-item" open>
+        <summary class="faq-trigger" role="button" aria-expanded="true">
+          <span class="faq-q">What do I need to rent a car?</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="faq-panel">
+          <p class="faq-a">
+            You need a valid driver’s license, a government-issued ID, and a credit/debit card for payment.
+            The minimum age is usually 21, depending on the car type. International renters may need extra
+            documentation.
+          </p>
+        </div>
+      </details>
+
+      <!-- Item 2 -->
+      <details class="faq-item">
+        <summary class="faq-trigger" role="button" aria-expanded="false">
+          <span class="faq-q">Can I rent a specific car model?</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="faq-panel">
+          <p class="faq-a">
+           Yes, you can choose a specific brand or model when booking, based on availability. We offer a wide range of options, including BMW, Audi, and MINI. availability may vary, so booking early is recommended.
+          </p>
+        </div>
+      </details>
+
+      <!-- Item 3 -->
+      <details class="faq-item">
+        <summary class="faq-trigger" role="button" aria-expanded="false">
+          <span class="faq-q">Is insurance included in the rental price?</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="faq-panel">
+          <p class="faq-a">
+            Basic insurance is included in the rental. Additional coverage options are availability for extra protection. Always check the details of your insurance coverage before confiriming your booking. 
+          </p>
+        </div>
+      </details>
+
+      <!-- Item 4 -->
+      <details class="faq-item">
+        <summary class="faq-trigger" role="button" aria-expanded="false">
+          <span class="faq-q">Can I return the car at a different location?</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="faq-panel">
+          <p class="faq-a">
+            Yes, we offer one-way rentals between select locations. Additionaal fees may apply, and availability depends on the location chosen. Check availability when booking your rental.
+          </p>
+        </div>
+      </details>
+
+      <!-- Item 5 -->
+      <details class="faq-item">
+        <summary class="faq-trigger" role="button" aria-expanded="false">
+          <span class="faq-q">What happens if I need to cancel?</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="faq-panel">
+          <p class="faq-a">
+            You can cancel for free up to 24 hours before pickup. Cancellation within 24 hours may incur a fee. You can cancel directly through your account or buy contacting customer support.
+          </p>
+        </div>
+      </details>
+    </section>
+  </main></a>
+
+  
+
+    <footer class="footer">
+  <div class="footer-container">
+    <!-- Know Section -->
+    <div class="footer-column">
+      <h3>KNOW</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">About Strada Luxe</a></li>
+        <li><a href="#">Bulk Order & Booking Events</a></li>
+      </ul>
+    </div>
+
+    <!-- Terms Section -->
+    <div class="footer-column">
+      <h3>TERMS & CONDITIONS</h3>
+      <ul>
+        <li><a href="#">FAQ’s</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Delivery & Return Policies</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="footer-column">
+      <h3>CONTACT US</h3>
+      <p>For Sale: <a href="mailto:Stradaluxe@co.in">Stradaluxe@co.in</a></p>
+      <p>Call: <a href="tel:+911234567890">+91 1234567890</a></p>
+      <p>For Complaints: 1800 2421 2421</p>
+      <p>Chat Time: Our Team is Available <br> From Monday to Saturday <br> 9.00AM to 8.00PM</p>
+      <p>For Complaints: <a href="#">Stradaluxecc.com</a></p>
+    </div>
+
+    <!-- Download App Section -->
+    <div class="footer-column">
+      <h3>DOWNLOAD APP</h3>
+      <a href="#"><img src="images/footer1.jpg" alt="App Store"></a>
+      <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></a>
+    </div>
+
+    <!-- Follow Us Section -->
+    <div class="footer-column">
+      <h3>FOLLOW US</h3>
+      <div class="social-icons">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733614.png" alt="Instagram"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Footer -->
+  <div class="footer-bottom">
+    <p>Copyright © 2025 All Rights Reserved.</p>
+  </div>
+</footer>
+<script src="js/script.js"></script>
+<script src="js/faq.js"></script>
+</body>
+</html>
+  

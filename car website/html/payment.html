@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Page</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root{
+      --card:#f6f5fb;
+      --muted:#7a7a88;
+      --accent:#14c6d0;
+      --dark:#111018;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Poppins, system-ui, -apple-system, Arial; margin:0; background:var(--bg); color:var(--dark)}
+    .container{max-width:1260px; margin:32px auto; display:grid; grid-template-columns:1fr 420px; gap:32px; padding:24px;}
+
+     .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      margin-top: 20px;
+      margin-left: 20px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border: 1px solid #999;
+      border-radius: 8px;
+      background: #f0f2ff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 22px;
+    }
+    /* Left column */
+    .panel{ border-radius:18px; padding:10px; box-shadow: 0 2px 0 rgba(0,0,0,0.02);} 
+    .section{padding:18px 12px; margin-bottom:16px; background:var(--card); border-radius:12px; border: 1px solid gray;}
+    .section h3{margin:0 0 12px 0; font-size:20px}
+
+    .contact-row{display:flex; justify-content:space-between; align-items:center}
+    .contact-left{font-weight:600}
+    .btn-change{background:var(--accent); color:white; padding:10px 18px; border-radius:12px; font-weight:700; border:none}
+
+    .payment-icons{display:flex; gap:14px; align-items:center; margin-top:6px}
+    .pay-pill{background:white; padding:8px 12px; border-radius:10px; box-shadow:0 6px 18px rgba(15,9,60,0.04); display:flex; align-items:center; gap:8px; min-width:70px; justify-content:center}
+    .pay-pill img{height:22px; display:block}
+
+    /* card form */
+    .card-box{background:white; padding:22px; border-radius:22px; margin-top:18px}
+    label{display:block; font-weight:700; margin-bottom:10px}
+    .input{display:block; width:100%; padding:16px; border-radius:12px; border:1px solid #e5e5ea; font-size:16px}
+    .row{display:flex; gap:18px}
+    .col{flex:1}
+
+    .note{font-size:13px; color:var(--muted); margin-top:10px}
+    .confirm{background:var(--accent); color:#052025; border:none; padding:18px; width:100%; border-radius:14px; font-size:18px; font-weight:700; margin-top:20px}
+
+    /* Right column - car visual & specs */
+    .car-card{background:var(--card); padding:20px; border-radius:18px; position:relative; border: 1px solid gray;}
+    .car-visual-wrap{position:relative; display:flex; align-items:center; justify-content:center; padding:18px 28px 6px}
+    /* small vertical thumbs */
+    .thumb{width:40px; height:140px; border-radius:22px; overflow:hidden; box-shadow:0 6px 18px rgba(10,10,30,0.06); background-size:cover; background-position:center}
+    .thumb.left{position:absolute; left:18px; top:36px}
+    .thumb.right{position:absolute; right:18px; top:36px}
+    /* center image container slightly elevated and inset */
+    .car-main{
+      width:260px; height:160px; border-radius:18px; overflow:hidden;
+      transform: translateY(-6px);
+      box-shadow: 0 18px 30px rgba(20,20,60,0.08);
+      background:linear-gradient(135deg,#fff,#f7f8fb); display:flex; align-items:center; justify-content:center;
+      border:1px solid rgba(0,0,0,0.03)
+    }
+    .car-main img{max-width:100%; max-height:100%; object-fit:cover; display:block}
+    .dots{display:flex; gap:6px; justify-content:center; margin-top:8px}
+    .dot{width:8px; height:8px; border-radius:999px; background:rgba(0,0,0,0.12)}
+    .dot.active{background:var(--muted)}
+
+    .spec-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+    .spec{background:white; padding:14px; border-radius:12px; text-align:left; box-shadow:0 6px 18px rgba(15,9,60,0.04); display:flex; flex-direction:column; gap:8px; align-items:flex-start}
+    .spec .icon{width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,#fff,#f6f7fb); box-shadow:0 6px 18px rgba(15,9,60,0.03)}
+    .spec h4{margin:0; font-size:15px; font-weight:700}
+    .spec small{color:var(--muted)}
+
+    .summary{background:var(--card); border-radius:16px; padding:20px; margin-top:20px}
+    .summary h3{margin:0 0 14px 0}
+    .line{display:flex; justify-content:space-between; align-items:center; margin:12px 0}
+    .total{font-size:20px; font-weight:800}
+
+    /* responsive */
+    @media (max-width:1100px){
+      .container{grid-template-columns:1fr; padding:12px}
+      .car-card{order:-1}
+      .thumb{display:none}
+      .car-main{width:100%; height:220px}
+    }
+
+    /* small utility */
+    .flex{display:flex; align-items:center; gap:8px}
+  </style>
+</head>
+<body>
+<nav class="navbar">
+    <!-- Logo Section -->
+    <div class="logo">
+      <img src="images/dropdown/logo.jpg" alt="FlexiCar Logo">
+      <span>FlexiCar</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#" id="carsBtn">Cars</a>
+        <div class="dropdown-content" id="carsDropdown">
+          <a href="pickup.html" class="cars-card" style="background-image: url('images/dropdown/drop1.png');">Pickup Cars</a>
+          <a href="van.html" class="cars-card" style="background-image: url('images/dropdown/drop2.png');">Van Cars</a>
+          <a href="saloon.html" class="cars-card" style="background-image: url('images/dropdown/drop3.png');">Saloon Cars</a>
+          <a href="off-road.html" class="cars-card" style="background-image: url('images/dropdown/drop4.png');">Off Road Cars</a>
+          <a href="sports.html" class="cars-card" style="background-image: url('images/dropdown/drop5.png');">Sports Cars</a>
+        </div>
+      </li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+      <i class="fas fa-search"></i>
+      <a href="cart.html" style="text-decoration: none;"><i class="fas fa-shopping-basket"></i></a>
+      <i class="fas fa-user"></i>
+    </div>
+  </nav>
+
+    <div class="top-bar">
+    <h2>Booking > Payments</h2>
+    <a href="filter.html" style="text-decoration: none;"><button class="filter-btn">Filter <i class="fas fa-filter"></i></button></a>
+  </div>
+
+  <div class="container">
+    <div class="panel">
+      <div class="section">
+        <div class="contact-row">
+          <div>
+            <h3>Contact Details</h3>
+            <div class="contact-left">R. Kavin kalai &nbsp;&nbsp; 91 8885556666</div>
+          </div>
+          <button class="btn-change">Change</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Delivery Address</h3>
+        <div style="font-weight:600; margin-top:8px">44/1 Bharat Apartment 4C 5th Main Road,<br> Jayanagar, Bangalore 560041.</div>
+        <div style="margin-top:12px"><button class="btn-change">Change</button></div>
+      </div>
+
+      <div class="section">
+        <h3>Payment Method</h3>
+        <div class="payment-icons">
+          <!-- Visa pill with inline SVG logo -->
+          <div class="pay-pill" title="Visa">
+            <img src="images/saloon cars/logo1.png">
+          </div>
+
+          <!-- Mastercard -->
+          <div class="pay-pill" title="Mastercard">
+            <img src="images/saloon cars/logo2.jpg" style="background-color: skyblue;">
+          </div>
+
+          <!-- PayPal -->
+          <div class="pay-pill" title="PayPal">
+            <img src="images/saloon cars/logo3.jpg">
+          </div>
+
+          <!-- Apple Pay -->
+          <div class="pay-pill" title="Apple Pay">
+           <img src="images/saloon cars/logo4.jpg">
+          </div>
+
+          <!-- G Pay -->
+          <div class="pay-pill" title="G Pay">
+            <img src="images/saloon cars/logo5.jpg">
+          </div>
+        </div>
+
+        <div class="card-box">
+          <label>Enter Card Number*</label>
+          <input class="input" placeholder="Number" />
+
+          <div style="display:flex; gap:18px; margin-top:18px;">
+            <div style="flex:1">
+              <label>Validity Date</label>
+              <input class="input" placeholder="MM / YY" />
+            </div>
+            <div style="width:160px">
+              <label>CVV*</label>
+              <input class="input" placeholder="CVV" />
+            </div>
+          </div>
+
+          <div class="note">Your card details would be securely saved for fast payment, CVV will not be stored *</div>
+
+          <a href="index.html"><button class="confirm">Confirm Your Booking</button></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div>
+      <div class="car-card">
+        <!-- car visual with two small thumbnails -->
+        <div class="car-visual-wrap">
+          <div class="thumb left" style="background-image:url('images/pickup cars/said1.png');"></div>
+
+          <div class="car-main" aria-hidden="false">
+            <img src="images/pickup cars/said2.png" alt="Car">
+          </div>
+
+          <div class="thumb right" style="background-image:url('images/pickup cars/said3.png');"></div>
+        </div>
+
+        <div class="dots" style="margin-bottom:6px;">
+          <div class="dot"></div>
+          <div class="dot active"></div>
+          <div class="dot"></div>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec">
+            <div class="icon">
+              <!-- gearbox icon (simple) -->
+              ⚙️
+            </div>
+            <h4>Gear Box</h4>
+            <small>Manual/Auto</small>
+          </div>
+
+          <div class="spec">
+            <div class="icon">
+              <!-- fuel pump -->
+              ⛽
+            </div>
+            <h4>Fuel</h4>
+            <small>Petrol</small>
+          </div>
+
+          <div class="spec">
+            <div class="icon">
+              <!-- door -->
+              🚪
+            </div>
+            <h4>Doors</h4>
+            <small>4</small>
+          </div>
+
+          <div class="spec">
+            <div class="icon">
+              <!-- AC icon -->
+              ❄️
+            </div>
+            <h4>Air Conditioner</h4>
+            <small>Yes</small>
+          </div>
+
+          <div class="spec">
+            <div class="icon">
+              <!-- seat -->
+              🪑
+            </div>
+            <h4>Seats</h4>
+            <small>7</small>
+          </div>
+
+          <div class="spec">
+            <div class="icon">
+              <!-- distance -->
+              📍
+            </div>
+            <h4>Distance</h4>
+            <small>1500</small>
+          </div>
+        </div>
+
+        <div class="summary">
+          <h3>Booking Summary</h3>
+          <div class="line"><div>Toyota Fortuner 2023</div><div class="total">1,800</div></div>
+          <div class="line"><div>Tax & Gst</div><div class="total">400</div></div>
+          <div style="height:1px; background:rgba(0,0,0,0.04); margin:12px 0; border-radius:2px"></div>
+          <div class="line"><div style="font-weight:800">Total</div><div style="font-weight:800; font-size:22px">2,200</div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Know Section -->
+    <div class="footer-column">
+      <h3>KNOW</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">About Strada Luxe</a></li>
+        <li><a href="#">Bulk Order & Booking Events</a></li>
+      </ul>
+    </div>
+
+    <!-- Terms Section -->
+    <div class="footer-column">
+      <h3>TERMS & CONDITIONS</h3>
+      <ul>
+        <li><a href="#">FAQ’s</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Delivery & Return Policies</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="footer-column">
+      <h3>CONTACT US</h3>
+      <p>For Sale: <a href="mailto:Stradaluxe@co.in">Stradaluxe@co.in</a></p>
+      <p>Call: <a href="tel:+911234567890">+91 1234567890</a></p>
+      <p>For Complaints: 1800 2421 2421</p>
+      <p>Chat Time: Our Team is Available <br> From Monday to Saturday <br> 9.00AM to 8.00PM</p>
+      <p>For Complaints: <a href="#">Stradaluxecc.com</a></p>
+    </div>
+
+    <!-- Download App Section -->
+    <div class="footer-column">
+      <h3>DOWNLOAD APP</h3>
+      <a href="#"><img src="images/footer1.jpg" alt="App Store"></a>
+      <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play"></a>
+    </div>
+
+    <!-- Follow Us Section -->
+    <div class="footer-column">
+      <h3>FOLLOW US</h3>
+      <div class="social-icons">
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733614.png" alt="Instagram"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a>
+        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Footer -->
+  <div class="footer-bottom">
+    <p>Copyright © 2025 All Rights Reserved.</p>
+  </div>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
